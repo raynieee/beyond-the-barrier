@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://df7w0qmnrona"]
+
+[ext_resource type="Texture2D" uid="uid://drkwmgqpwflnv" path="res://assets/sprites/signage.png" id="1_sign"]
+[ext_resource type="FontFile" uid="uid://bmkg7sxkdwhp6" path="res://assets/fonts/Cardo-Regular.ttf" id="3_cardo"]
+[ext_resource type="FontFile" uid="uid://bhjcvx4y54xpi" path="res://assets/fonts/Nickburg.otf" id="3_difpb"]
+[ext_resource type="Script" uid="uid://b6t3ggsymlve5" path="res://ui/menus/achievement_popup.gd" id="4_script"]
+
+[node name="AchievementPopup" type="NinePatchRect" unique_id=2059934036]
+texture_filter = 1
+custom_minimum_size = Vector2(500, 95)
+offset_right = 500.0
+offset_bottom = 95.0
+texture = ExtResource("1_sign")
+region_rect = Rect2(0, 0, 32, 32)
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+script = ExtResource("4_script")
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=747757983]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 1.0
+offset_right = -15.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Title" type="Label" parent="VBox" unique_id=894978871]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9342116, 0.78713053, 0, 1)
+theme_override_colors/font_outline_color = Color(0.24240881, 0.1396909, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("3_difpb")
+theme_override_font_sizes/font_size = 35
+text = "ACHIEVEMENT UNLOCKED!"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="VBox" unique_id=165305778]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("3_cardo")
+theme_override_font_sizes/font_size = 20
+text = "Achievement: Description"
+horizontal_alignment = 1
+clip_text = true

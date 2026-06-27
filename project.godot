@@ -19,6 +19,7 @@ config/features=PackedStringArray("4.6", "Mobile")
 SaveManager="*res://core/save_manager.gd"
 SceneTransition="*res://core/scene_transition.gd"
 ScrollBg="*res://ui/menus/menu_bg.tscn"
+NotificationManager="*res://core/notification_manager.gd"
 
 [display]
 
