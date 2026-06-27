@@ -34,12 +34,22 @@ func update_slot_buttons() -> void:
 		var slot_id = i + 1
 		var info = SaveManager.get_save_info(slot_id)
 		
-		slots[i].clip_text = true
+		slots[i].autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		slots[i].clip_text = false
+		
+		# Decrease font size slightly to fit long names better
+		slots[i].add_theme_font_size_override("font_size", 22)
+		
 		if info.is_empty():
-			slots[i].text = "Slot %d:\nEmpty" % slot_id
+			slots[i].text = "Slot %d:\n\nEmpty" % slot_id
 		else:
-			var acct_name = info.get("account_name", "Unknown")
-			slots[i].text = "Slot %d:\n%s" % [slot_id, acct_name]
+			var p1 = info.get("player_1_name", "")
+			var p2 = info.get("player_2_name", "")
+			if p1 != "" and p2 != "":
+				slots[i].text = "Slot %d:\n\n%s\n&\n%s" % [slot_id, p1, p2]
+			else:
+				var acct_name = info.get("account_name", "Unknown")
+				slots[i].text = "Slot %d:\n\n%s" % [slot_id, acct_name]
 
 func _on_slot_button_pressed(slot_id: int) -> void:
 	var info = SaveManager.get_save_info(slot_id)
