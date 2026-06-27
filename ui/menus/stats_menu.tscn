@@ -1,0 +1,236 @@
+[gd_scene load_steps=6 format=3 uid="uid://d2p1m0yrf0ius"]
+
+[ext_resource type="Script" uid="uid://c7p1m0yrf0ius" path="res://ui/menus/stats_menu.gd" id="1_stats"]
+[ext_resource type="FontFile" uid="uid://debpw0qdmrona" path="res://assets/fonts/EnglishTowne.ttf" id="2_eng"]
+[ext_resource type="FontFile" uid="uid://bhjcvx4y54xpi" path="res://assets/fonts/Nickburg.otf" id="3_nick"]
+[ext_resource type="Texture2D" uid="uid://drkwmgqpwflnv" path="res://assets/sprites/signage.png" id="4_sign"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panels"]
+bg_color = Color(0.12, 0.08, 0.05, 0.75)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 0.25, 0.15, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="StatsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_stats")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = 30.0
+offset_right = -50.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Header" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_eng")
+theme_override_font_sizes/font_size = 64
+text = "Alchemist Records"
+horizontal_alignment = 1
+
+[node name="ProfileInfo" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="ProfileNameContainer" type="HBoxContainer" parent="VBoxContainer/ProfileInfo"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="ProfileLabel" type="Label" parent="VBoxContainer/ProfileInfo/ProfileNameContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_nick")
+theme_override_font_sizes/font_size = 22
+text = "Profile:"
+
+[node name="Player1Name" type="Label" parent="VBoxContainer/ProfileInfo/ProfileNameContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_nick")
+theme_override_font_sizes/font_size = 22
+text = "Player 1"
+
+[node name="Ampersand" type="Label" parent="VBoxContainer/ProfileInfo/ProfileNameContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_eng")
+theme_override_font_sizes/font_size = 26
+text = "&"
+
+[node name="Player2Name" type="Label" parent="VBoxContainer/ProfileInfo/ProfileNameContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_nick")
+theme_override_font_sizes/font_size = 22
+text = "Player 2"
+
+[node name="CreatedContainer" type="HBoxContainer" parent="VBoxContainer/ProfileInfo"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer/ProfileInfo/CreatedContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_nick")
+theme_override_font_sizes/font_size = 22
+text = "Created:"
+
+[node name="CreatedDate" type="Label" parent="VBoxContainer/ProfileInfo/CreatedContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_eng")
+theme_override_font_sizes/font_size = 26
+text = "-"
+
+[node name="UpdatedContainer" type="HBoxContainer" parent="VBoxContainer/ProfileInfo"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer/ProfileInfo/UpdatedContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_nick")
+theme_override_font_sizes/font_size = 22
+text = "Last Played:"
+
+[node name="UpdatedDate" type="Label" parent="VBoxContainer/ProfileInfo/UpdatedContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_eng")
+theme_override_font_sizes/font_size = 26
+text = "-"
+
+[node name="TotalAttemptsContainer" type="HBoxContainer" parent="VBoxContainer/ProfileInfo"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer/ProfileInfo/TotalAttemptsContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_nick")
+theme_override_font_sizes/font_size = 22
+text = "Total Attempts:"
+
+[node name="TotalAttempts" type="Label" parent="VBoxContainer/ProfileInfo/TotalAttemptsContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_eng")
+theme_override_font_sizes/font_size = 26
+text = "0"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 30
+
+[node name="LevelsPanel" type="PanelContainer" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_panels")
+
+[node name="Margin" type="MarginContainer" parent="VBoxContainer/HBoxContainer/LevelsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBox" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/LevelsPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="VBoxContainer/HBoxContainer/LevelsPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_eng")
+theme_override_font_sizes/font_size = 32
+text = "Level Attempts & Times"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/HBoxContainer/LevelsPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="StatsList" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/LevelsPanel/Margin/VBox/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="AchievementsPanel" type="PanelContainer" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_panels")
+
+[node name="Margin" type="MarginContainer" parent="VBoxContainer/HBoxContainer/AchievementsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBox" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/AchievementsPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="VBoxContainer/HBoxContainer/AchievementsPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_eng")
+theme_override_font_sizes/font_size = 32
+text = "Unlocked Achievements"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/HBoxContainer/AchievementsPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AchievementsList" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/AchievementsPanel/Margin/VBox/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="BackButton" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("3_nick")
+theme_override_font_sizes/font_size = 24
+text = "Back to Level Selection"
+
+[node name="NinePatchRect" type="NinePatchRect" parent="VBoxContainer/BackButton"]
+show_behind_parent = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_sign")
+region_rect = Rect2(0, 0, 32, 32)
+patch_margin_left = 3
+patch_margin_right = 3
+
+[connection signal="pressed" from="VBoxContainer/BackButton" to="." method="_on_back_pressed"]

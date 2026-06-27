@@ -20,3 +20,6 @@ func _on_level_btn_pressed(level_id: int) -> void:
 
 func _on_back_pressed() -> void:
 	get_tree().change_scene_to_file("res://ui/menus/save_selection.tscn")
+
+func _on_stats_pressed() -> void:
+	get_tree().change_scene_to_file("res://ui/menus/stats_menu.tscn")
