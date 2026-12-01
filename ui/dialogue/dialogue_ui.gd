@@ -8,9 +8,10 @@ signal dialogue_finished
 
 var dialogue_queue: Array[String] = []
 var is_typing := false
+var last_touch_time := 0.0
 
 func _ready() -> void:
-	color_rect.gui_input.connect(_on_background_gui_input)
+	# Removed background gui_input connection to prevent double-firing inputs with _input()
 	_timer.timeout.connect(_on_timer_timeout)
 	hide()
 	
@@ -43,25 +44,31 @@ func _on_timer_timeout() -> void:
 		is_typing = false
 		_timer.stop()
 
-func _on_background_gui_input(event: InputEvent) -> void:
-	if event is InputEventScreenTouch and event.pressed:
-		_handle_input()
-	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		_handle_input()
-
 func _handle_input() -> void:
 	if not visible:
 		return
+		
+	if is_typing:
+		# If typing, complete the current line first
+		is_typing = false
+		_timer.stop()
+		label.visible_characters = -1
 	else:
+		# If already complete, go to the next line
 		_show_next_line()
 
 func _input(event: InputEvent) -> void:
 	if not visible:
 		return
 		
+	var now = Time.get_ticks_msec()
+	
 	if event is InputEventScreenTouch and event.pressed:
+		last_touch_time = now
 		get_viewport().set_input_as_handled()
 		_handle_input()
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if now - last_touch_time < 100:
+			return
 		get_viewport().set_input_as_handled()
 		_handle_input()

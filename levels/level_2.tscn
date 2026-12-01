@@ -848,10 +848,10 @@ tile_map_data = PackedByteArray("AAArABgAAQACAAMAAAAsABgAAQACAAMAAAAUABcAAQACAAI
 tile_set = SubResource("TileSet_2hkqn")
 
 [node name="Player" parent="." unique_id=1990537209 instance=ExtResource("2_qeqk5")]
-position = Vector2(285, 306)
+position = Vector2(285, 308)
 
 [node name="Player2" parent="." unique_id=668105151 instance=ExtResource("3_1soli")]
-position = Vector2(307, 311)
+position = Vector2(307, 309)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=168584765]
 metadata/_edit_lock_ = true
@@ -938,7 +938,7 @@ position = Vector2(343, 82)
 target_nodes = Array[NodePath]([NodePath("../DoorBlock")])
 
 [node name="Lectern" parent="." unique_id=355046189 instance=ExtResource("8_jcvcn")]
-position = Vector2(680, 195)
+position = Vector2(680, 191)
 required_target = 7.0
 required_ratio = Vector2i(0, 0)
 
@@ -975,4 +975,3 @@ player2 = NodePath("../Player2")
 min_zoom = 1.7
 
 [node name="DialogueUI" parent="." unique_id=772589529 instance=ExtResource("1_dialogueui")]
-visible = false

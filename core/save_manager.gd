@@ -4,7 +4,7 @@ const SAVE_DIR = "user://"
 const META_FILE = "user://profiles_meta.json"
 
 const ACHIEVEMENT_DESCRIPTIONS = {
-	"First Escape": "Complete Level 1.",
+	"First Seal": "Complete Level 1.",
 	"Puzzle Master": "Complete Level 10.",
 	"Alchemist Supreme": "Complete Level 25.",
 	"Speed Runner": "Complete any level in under 20 seconds.",
@@ -65,12 +65,21 @@ func save_game() -> void:
 		push_error("No save slot selected!")
 		return
 	
+	var current_time = Time.get_datetime_string_from_system()
+	current_save_data["updated_time"] = current_time
+	
 	# Update save slot metadata last_updated
 	var meta = get_all_profiles_meta()
 	var slot_key = "slot_" + str(current_save_slot)
-	if meta.has(slot_key):
-		meta[slot_key]["updated_at"] = Time.get_datetime_string_from_system()
-		save_profiles_meta(meta)
+	if not meta.has(slot_key):
+		meta[slot_key] = {
+			"uuid": current_save_data.get("uuid", ""),
+			"player_name": current_save_data.get("account_name", "Unknown"),
+			"created_at": current_save_data.get("creation_time", current_time),
+			"deleted_at": ""
+		}
+	meta[slot_key]["updated_at"] = current_time
+	save_profiles_meta(meta)
 		
 	var file_path = SAVE_DIR + "save_" + str(current_save_slot) + ".save"
 	var file = FileAccess.open(file_path, FileAccess.WRITE)
@@ -176,7 +185,7 @@ func start_new_level_attempt(level_id: int) -> void:
 		
 	var attempt = {
 		"id": generate_uuid(),
-		"account_id": current_save_data.get("uuid", ""),
+		"save_slot_id": current_save_data.get("uuid", ""),
 		"level_number": level_id,
 		"time_completed": -1, # -1 represents incomplete/failed attempt
 		"created_at": Time.get_datetime_string_from_system()
@@ -205,7 +214,7 @@ func complete_level_attempt(level_id: int) -> void:
 		if not updated:
 			var attempt = {
 				"id": generate_uuid(),
-				"account_id": current_save_data.get("uuid", ""),
+				"save_slot_id": current_save_data.get("uuid", ""),
 				"level_number": level_id,
 				"time_completed": elapsed_seconds,
 				"created_at": Time.get_datetime_string_from_system()
@@ -241,7 +250,7 @@ func unlock_achievement(achievement_name: String) -> void:
 
 func check_and_unlock_achievements(level_id: int, elapsed_seconds: int) -> void:
 	if level_id == 1:
-		unlock_achievement("First Escape")
+		unlock_achievement("First Seal")
 	if level_id == 10:
 		unlock_achievement("Puzzle Master")
 	if level_id == 25:

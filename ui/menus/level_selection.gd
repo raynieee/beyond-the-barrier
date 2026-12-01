@@ -16,7 +16,7 @@ func _ready() -> void:
 
 func _on_level_btn_pressed(level_id: int) -> void:
 	SaveManager.current_playing_level = level_id
-	get_tree().change_scene_to_file("res://levels/level_" + str(level_id) + ".tscn")
+	SceneTransition.transition_to_next_day(level_id)
 
 func _on_back_pressed() -> void:
 	get_tree().change_scene_to_file("res://ui/menus/save_selection.tscn")

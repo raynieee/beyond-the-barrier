@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="The Alchemist's Escape"
+config/name="Beyond the Barrier"
 run/main_scene="uid://toi8wgk2o12x"
 config/features=PackedStringArray("4.6", "Mobile")
 
@@ -20,6 +20,7 @@ SaveManager="*res://core/save_manager.gd"
 SceneTransition="*res://core/scene_transition.gd"
 ScrollBg="*res://ui/menus/menu_bg.tscn"
 NotificationManager="*res://core/notification_manager.gd"
+AudioManager="*res://core/audio_manager.gd"
 
 [display]
 

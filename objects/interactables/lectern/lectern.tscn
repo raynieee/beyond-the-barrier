@@ -8,6 +8,22 @@
 [ext_resource type="Texture2D" uid="uid://ciumr8yspckm1" path="res://assets/sprites/objects/lectern/lectern4.png" id="5_f804n"]
 [ext_resource type="Texture2D" uid="uid://jjs1iywyx3kn" path="res://assets/sprites/objects/lectern/lectern5.png" id="6_cwrfj"]
 [ext_resource type="Texture2D" uid="uid://f302038l4arj" path="res://assets/sprites/objects/lectern/lectern6.png" id="7_3xe3e"]
+[ext_resource type="Texture2D" uid="uid://bqpexsanmlydf" path="res://assets/sprites/objects/lectern/lecter runes opening - 1.png" id="8_rune1"]
+[ext_resource type="Texture2D" uid="uid://qgwtxryh3134" path="res://assets/sprites/objects/lectern/lecter runes opening - 2.png" id="9_rune2"]
+[ext_resource type="Texture2D" uid="uid://d0vdefj0338l5" path="res://assets/sprites/objects/lectern/lecter runes opening - 3.png" id="10_rune3"]
+[ext_resource type="Texture2D" uid="uid://dr6aw0ti25ewl" path="res://assets/sprites/objects/lectern/lecter runes opening - 4.png" id="11_rune4"]
+[ext_resource type="Texture2D" uid="uid://bcxveigtx1svc" path="res://assets/sprites/objects/lectern/lecter runes opening - 5.png" id="12_rune5"]
+[ext_resource type="Texture2D" uid="uid://dopahcidmmo1i" path="res://assets/sprites/objects/lectern/lecter runes opening - 6.png" id="13_rune6"]
+[ext_resource type="Texture2D" uid="uid://w48j36rbc8f4" path="res://assets/sprites/objects/lectern/lecter runes opening - 7.png" id="14_rune7"]
+[ext_resource type="Texture2D" uid="uid://dl2vku1c2emra" path="res://assets/sprites/objects/lectern/lecter runes opening - 8.png" id="15_rune8"]
+[ext_resource type="Texture2D" uid="uid://copl7behdjw78" path="res://assets/sprites/objects/lectern/lecter runes shaking loop - 9.png" id="16_rune9"]
+[ext_resource type="Texture2D" uid="uid://c8xdtapml60jw" path="res://assets/sprites/objects/lectern/lecter runes shaking loop - 10.png" id="17_rune10"]
+[ext_resource type="Texture2D" uid="uid://bhjhc5ob2clwu" path="res://assets/sprites/objects/lectern/lecter runes shaking loop - 11.png" id="18_rune11"]
+[ext_resource type="Texture2D" uid="uid://bi53qwu8njuxe" path="res://assets/sprites/objects/lectern/lecter runes shaking loop - 12.png" id="19_rune12"]
+[ext_resource type="Texture2D" uid="uid://q16jbwhsv23" path="res://assets/sprites/objects/lectern/lecter runes shaking loop - 13.png" id="20_rune13"]
+[ext_resource type="Texture2D" uid="uid://bjj6n03i2no1v" path="res://assets/sprites/objects/lectern/lecter runes shaking loop - 14.png" id="21_rune14"]
+[ext_resource type="Texture2D" uid="uid://cgkomkj501w53" path="res://assets/sprites/objects/lectern/lecter runes shaking loop - 15.png" id="22_rune15"]
+[ext_resource type="Texture2D" uid="uid://dcdhdwjckxnbl" path="res://assets/sprites/objects/lectern/lecter runes shaking loop - 16.png" id="23_rune16"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ecb5r"]
 animations = [{
@@ -40,6 +56,85 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_runes"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_rune1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_rune2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_rune3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_rune4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_rune5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_rune6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_rune7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_rune8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_rune7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_rune6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_rune5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_rune4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_rune3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_rune2")
+}],
+"loop": true,
+"name": &"opening",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_rune9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_rune10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_rune11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_rune12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_rune13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_rune14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_rune15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_rune16")
+}],
+"loop": true,
+"name": &"shaking",
+"speed": 8.0
+}]
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_titx6"]
 radius = 9.0
 height = 38.0
@@ -58,6 +153,14 @@ sprite_frames = SubResource("SpriteFrames_ecb5r")
 animation = &"pageflip"
 autoplay = "pageflip"
 frame_progress = 0.51512295
+
+[node name="Runes" type="AnimatedSprite2D" parent="." unique_id=987654321]
+position = Vector2(-5.9604645e-08, -15)
+scale = Vector2(0.020143144, 0.020143144)
+sprite_frames = SubResource("SpriteFrames_runes")
+animation = &"opening"
+autoplay = "opening"
+frame_progress = 0.20145026
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=773407189]
 shape = SubResource("CapsuleShape2D_titx6")

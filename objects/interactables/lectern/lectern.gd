@@ -1,12 +1,14 @@
 extends StaticBody2D
 
 signal puzzle_solved
+signal puzzle_failed
 
 enum Operator { ADD, SUB, MUL, DIV, RATIO }
 @export var operation: Operator = Operator.ADD
 
 @export_group("Basic Arithmetic Settings")
 @export var required_target: float = 4.0 # Changed to float to support 3.5, 4.5, etc.
+@export var is_percentage: bool = false
 
 @export_group("Ratio Settings")
 @export var required_ratio: Vector2i = Vector2i(1, 2)
@@ -23,23 +25,57 @@ var players_who_submitted: Array[Node] = []
 
 @onready var interactable: Area2D = $Interactable
 @onready var sum_label: Label = $RequiredSumLabel
+@onready var runes: AnimatedSprite2D = $Runes
 
 var glow_light: PointLight2D
 
 func _ready() -> void:
+	if runes:
+		runes.play("opening")
+		
 	interactable.interact = _on_interact
 	if sum_label:
-		if operation == Operator.RATIO:
-			sum_label.text = str(required_ratio.x) + ":" + str(required_ratio.y)
+		# Center the label dynamically so it expands properly on both sides
+		sum_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		sum_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
+		
+		# Format target value (convert decimals like .5 to mixed fractions)
+		var target_str = ""
+		if is_percentage:
+			target_str = str(int(required_target)) + "%"
+		elif required_target == 1.5:
+			target_str = "1 1/2"
+		elif required_target == 2.5:
+			target_str = "2 1/2"
+		elif required_target == 3.5:
+			target_str = "3 1/2"
+		elif required_target == 4.5:
+			target_str = "4 1/2"
+		elif floor(required_target) == required_target:
+			target_str = str(int(required_target))
 		else:
-			if floor(required_target) == required_target:
-				sum_label.text = str(int(required_target))
-			else:
-				sum_label.text = str(required_target)
+			target_str = str(required_target)
+			
+		match operation:
+			Operator.ADD:
+				sum_label.text = "? + ? = " + target_str
+			Operator.SUB:
+				sum_label.text = "? - ? = " + target_str
+			Operator.MUL:
+				sum_label.text = "? * ? = " + target_str
+			Operator.DIV:
+				sum_label.text = "? / ? = " + target_str
+			Operator.RATIO:
+				sum_label.text = "? : ? = " + str(required_ratio.x) + ":" + str(required_ratio.y)
 	
 	_create_glow_light()
 
 func _create_glow_light() -> void:
+	# Clean up any existing PointLight2D nodes to prevent duplicates on re-init
+	for child in get_children():
+		if child is PointLight2D:
+			child.queue_free()
+
 	glow_light = PointLight2D.new()
 	glow_light.position = Vector2(0, -5)
 	
@@ -49,7 +85,7 @@ func _create_glow_light() -> void:
 		Operator.ADD:
 			glow_color = Color(1.0, 0.2, 0.2, 1.0) # Red
 		Operator.SUB:
-			glow_color = Color(0.2, 0.4, 1.0, 1.0) # Blue
+			glow_color = Color(0.2, 0.7, 1.0, 1.0) # Blue
 		Operator.MUL:
 			glow_color = Color(1.0, 0.9, 0.2, 1.0) # Yellow
 		Operator.DIV:
@@ -58,6 +94,12 @@ func _create_glow_light() -> void:
 			glow_color = Color(1.0, 0.4, 0.7, 1.0) # Pink
 	
 	glow_light.color = glow_color
+	if runes:
+		if operation == Operator.SUB:
+			# Heavily boost Green and Blue channels to turn the dark blue source pixels into bright cyan/light blue
+			runes.self_modulate = Color(0.5, 3.5, 5.0, 1.0)
+		else:
+			runes.self_modulate = glow_color
 	glow_light.energy = 1.5
 	glow_light.texture_scale = 0.15
 	
@@ -145,7 +187,10 @@ func _on_interact(interactor: Node = null) -> void:
 							elif operation == Operator.DIV:
 								var a = max(submitted_values[0], submitted_values[1])
 								var b = max(0.0001, min(submitted_values[0], submitted_values[1])) # Avoid exact 0 division
-								ans = a / b
+								if is_percentage:
+									ans = (b / a) * 100
+								else:
+									ans = a / b
 						
 						# is_equal_approx handles tiny math rounding errors Godot might make
 						if is_equal_approx(ans, required_target):
@@ -157,14 +202,16 @@ func _on_interact(interactor: Node = null) -> void:
 				if is_correct:
 					_unlock_door()
 				else:
-					print("Submission Failed! The mixture exploded! Resetting room...")
-					get_tree().reload_current_scene()
+					print("Submission Failed! Emitting puzzle_failed signal...")
+					puzzle_failed.emit()
 		else:
 			print("You aren't holding any item to submit!")
 
 func _unlock_door() -> void:
 	is_unlocked = true
 	interactable.is_interactable = false
+	if runes:
+		runes.play("shaking")
 	print("Success! The right potions were mixed! Moving to next day.")
 	
 	puzzle_solved.emit()
@@ -175,7 +222,7 @@ func _unlock_door() -> void:
 			SaveManager.current_playing_level += 1
 			SceneTransition.transition_to_next_day(SaveManager.current_playing_level)
 		else:
-			get_tree().change_scene_to_file("res://Menus/level_selection.tscn")
+			get_tree().change_scene_to_file("res://ui/menus/level_selection.tscn")
 
 func _start_pulse() -> void:
 	if not glow_light:
@@ -183,3 +230,7 @@ func _start_pulse() -> void:
 	var tween = create_tween().set_loops()
 	tween.tween_property(glow_light, "energy", 2.5, 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_property(glow_light, "energy", 1.0, 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+func _on_runes_animation_finished() -> void:
+	if runes and runes.animation == "opening":
+		runes.play("shaking")

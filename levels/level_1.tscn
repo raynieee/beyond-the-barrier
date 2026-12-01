@@ -781,7 +781,7 @@ script = ExtResource("1_lvl1script")
 metadata/_edit_lock_ = true
 
 [node name="Player" parent="." unique_id=1990537209 instance=ExtResource("2_62b6n")]
-position = Vector2(314, 311)
+position = Vector2(314, 308)
 
 [node name="Player2" parent="." unique_id=668105151 instance=ExtResource("3_rs4xw")]
 position = Vector2(335, 310)
@@ -813,7 +813,7 @@ offset_bottom = 40.0
 [node name="TouchControls2" parent="Control" unique_id=77609772 instance=ExtResource("6_34erp")]
 
 [node name="PickupTest" parent="." unique_id=19970972 instance=ExtResource("7_k2bse")]
-position = Vector2(477, 317)
+position = Vector2(477, 316)
 item_value = 3.0
 
 [node name="Label" type="Label" parent="PickupTest" unique_id=360926003]
@@ -829,7 +829,7 @@ horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="PickupTest2" parent="." unique_id=1090174983 instance=ExtResource("7_k2bse")]
-position = Vector2(522, 317)
+position = Vector2(522, 316)
 item_value = 4.0
 
 [node name="Label" type="Label" parent="PickupTest2" unique_id=1824207315]
@@ -844,7 +844,7 @@ text = "4"
 metadata/_edit_use_anchors_ = true
 
 [node name="Lectern" parent="." unique_id=355046189 instance=ExtResource("8_c7pbv")]
-position = Vector2(607, 309)
+position = Vector2(607, 304)
 required_target = 7.0
 required_ratio = Vector2i(0, 0)
 
@@ -865,7 +865,6 @@ metadata/_edit_use_anchors_ = true
 [node name="PauseMenu" parent="." unique_id=396683933 instance=ExtResource("9_77l7m")]
 
 [node name="DialogueUI" parent="." unique_id=772589529 instance=ExtResource("1_dialogueui")]
-visible = false
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=820996262 node_paths=PackedStringArray("player1", "player2")]
 position = Vector2(575, 324)

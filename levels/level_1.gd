@@ -1,38 +1,22 @@
-extends Node2D
+extends "res://levels/level_handler.gd"
 
-@onready var player1: Node2D = $Player
-@onready var player2: Node2D = $Player2
-@onready var lectern: Node2D = $Lectern
-@onready var dialogue_ui: CanvasLayer = $DialogueUI
-
-enum LevelState { START, WAITING_FOR_POTIONS, WAITING_FOR_LECTERN, FINISHED }
-var current_state: LevelState = LevelState.START
+var waiting_for_potions := true
 
 func _ready() -> void:
-	if lectern:
-		lectern.defer_level_transition = true
-		lectern.puzzle_solved.connect(_on_puzzle_solved)
-		
-	if dialogue_ui:
-		dialogue_ui.dialogue_finished.connect(_on_dialogue_finished)
-	
-	call_deferred("_start_intro_dialogue")
+	super()
 
 func _start_intro_dialogue() -> void:
 	if dialogue_ui:
-		dialogue_ui.show_dialogue([
+		show_dialogue_lines([
 			"Well since you're here, might as well help me with making the barrier stronger.",
 			"See those potions on the floor? Pick them up."
 		])
 
 func _process(_delta: float) -> void:
-	if current_state == LevelState.START and dialogue_ui and not dialogue_ui.is_active():
-		current_state = LevelState.WAITING_FOR_POTIONS
-		
-	if current_state == LevelState.WAITING_FOR_POTIONS:
+	if waiting_for_potions:
 		if _both_players_have_potions():
-			current_state = LevelState.WAITING_FOR_LECTERN
-			dialogue_ui.show_dialogue([
+			waiting_for_potions = false
+			show_dialogue_lines([
 				"Great. Bring them to the lectern. It's that stand over there with a book on top."
 			])
 
@@ -42,17 +26,8 @@ func _both_players_have_potions() -> bool:
 	return (player1.get("held_item") != null) and (player2.get("held_item") != null)
 
 func _on_puzzle_solved() -> void:
-	if current_state == LevelState.WAITING_FOR_LECTERN:
+	if current_state != LevelState.FINISHED:
 		current_state = LevelState.FINISHED
-		dialogue_ui.show_dialogue([
+		show_dialogue_lines([
 			"Great. Same time tomorrow."
 		])
-
-func _on_dialogue_finished() -> void:
-	if current_state == LevelState.FINISHED:
-		SaveManager.complete_level(SaveManager.current_playing_level)
-		if SaveManager.current_playing_level < 25:
-			SaveManager.current_playing_level += 1
-			SceneTransition.transition_to_next_day(SaveManager.current_playing_level)
-		else:
-			get_tree().change_scene_to_file("res://Menus/level_selection.tscn")

@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://bll6wek3pdu48" path="res://assets/sprites/touch_controls/right.png" id="3_rq6v7"]
 [ext_resource type="Texture2D" uid="uid://bxis8psowty5m" path="res://assets/sprites/touch_controls/jump.png" id="4_gv3ke"]
 [ext_resource type="Texture2D" uid="uid://x4bqryakir7u" path="res://assets/sprites/touch_controls/interact.png" id="6_interact"]
+[ext_resource type="Texture2D" uid="uid://b84or0jey1ggy" path="res://assets/sprites/touch_controls/left_directional.png" id="6_w20xd"]
+[ext_resource type="Texture2D" uid="uid://tvweaje1by2a" path="res://assets/sprites/touch_controls/right_directional.png" id="7_nwmd5"]
 
 [node name="TouchControls" type="CanvasLayer" unique_id=842833175]
 script = ExtResource("1_qpxdh")
@@ -39,6 +41,16 @@ position = Vector2(174, 557.00006)
 scale = Vector2(0.06, 0.06)
 texture_normal = ExtResource("6_interact")
 
+[node name="LeftDirectional" type="TouchScreenButton" parent="Control" unique_id=1174424977]
+position = Vector2(80, 464)
+scale = Vector2(0.04637098, 0.04637098)
+texture_normal = ExtResource("6_w20xd")
+
+[node name="RightDirectional" type="TouchScreenButton" parent="Control" unique_id=897469035]
+position = Vector2(296, 464.00003)
+scale = Vector2(0.04737905, 0.04737905)
+texture_normal = ExtResource("7_nwmd5")
+
 [connection signal="pressed" from="Control/Left" to="." method="_on_left_pressed"]
 [connection signal="released" from="Control/Left" to="." method="_on_left_released"]
 [connection signal="pressed" from="Control/Right" to="." method="_on_right_pressed"]
@@ -47,3 +59,7 @@ texture_normal = ExtResource("6_interact")
 [connection signal="released" from="Control/Jump" to="." method="_on_jump_released"]
 [connection signal="pressed" from="Control/Interact" to="." method="_on_interact_pressed"]
 [connection signal="released" from="Control/Interact" to="." method="_on_interact_released"]
+[connection signal="pressed" from="Control/LeftDirectional" to="." method="_on_left_directional_pressed"]
+[connection signal="released" from="Control/LeftDirectional" to="." method="_on_left_directional_released"]
+[connection signal="pressed" from="Control/RightDirectional" to="." method="_on_right_directional_pressed"]
+[connection signal="released" from="Control/RightDirectional" to="." method="_on_right_directional_released"]

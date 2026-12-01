@@ -88,26 +88,24 @@ metadata/_edit_use_anchors_ = true
 [node name="Title of Game" type="Label" parent="." unique_id=21777208]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.49514562
-anchor_top = 0.04035309
-anchor_right = 0.49514562
-anchor_bottom = 0.04035309
-offset_left = -375.0
-offset_top = 104.0
+anchor_left = 0.5064898
+anchor_top = 0.1185372
+anchor_right = 0.5066354
+anchor_bottom = 0.1185372
+offset_left = -374.81348
+offset_top = 7.0
 offset_right = 375.0
 offset_bottom = 304.0
 grow_horizontal = 2
-theme_override_colors/font_outline_color = Color(0.3647059, 0.2901961, 0.12156863, 1)
+theme_override_colors/font_outline_color = Color(0.22352941, 0.18039216, 0.078431375, 1)
 theme_override_constants/outline_size = 15
 theme_override_fonts/font = ExtResource("2_0xm2m")
-theme_override_font_sizes/font_size = 125
-text = "The Alchemist's
-Escape"
+theme_override_font_sizes/font_size = 150
+text = "Beyond the 
+Barrier"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]
 [connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]

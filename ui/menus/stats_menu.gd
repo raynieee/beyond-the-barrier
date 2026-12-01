@@ -18,14 +18,14 @@ func _ready() -> void:
 		
 	var data = SaveManager.current_save_data
 	var created_time = data.get("creation_time", "Unknown").replace("T", " ")
-	var updated_time = "Unknown"
+	var updated_time = data.get("updated_time", "Unknown").replace("T", " ")
 	
 	# Load metadata for timestamps
 	var meta = SaveManager.get_all_profiles_meta()
 	var slot_key = "slot_" + str(SaveManager.current_save_slot)
 	if meta.has(slot_key):
 		created_time = meta[slot_key].get("created_at", created_time).replace("T", " ")
-		updated_time = meta[slot_key].get("updated_at", "Unknown").replace("T", " ")
+		updated_time = meta[slot_key].get("updated_at", updated_time).replace("T", " ")
 		
 	var p_name = data.get("account_name", "Unknown")
 	var parts = p_name.split(" & ")
@@ -95,7 +95,7 @@ func populate_level_stats(attempts: Array) -> void:
 
 func populate_achievements(unlocked_achievements: Array) -> void:
 	var all_ach = {
-		"First Escape": "Complete Level 1.",
+		"First Seal": "Complete Level 1.",
 		"Puzzle Master": "Complete Level 10.",
 		"Alchemist Supreme": "Complete Level 25.",
 		"Speed Runner": "Complete any level in under 20 seconds.",
