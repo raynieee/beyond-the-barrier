@@ -44,18 +44,8 @@ func _ready() -> void:
 		var target_str = ""
 		if is_percentage:
 			target_str = str(int(required_target)) + "%"
-		elif required_target == 1.5:
-			target_str = "1 1/2"
-		elif required_target == 2.5:
-			target_str = "2 1/2"
-		elif required_target == 3.5:
-			target_str = "3 1/2"
-		elif required_target == 4.5:
-			target_str = "4 1/2"
-		elif floor(required_target) == required_target:
-			target_str = str(int(required_target))
 		else:
-			target_str = str(required_target)
+			target_str = _format_mixed_fraction(required_target)
 			
 		match operation:
 			Operator.ADD:
@@ -70,6 +60,19 @@ func _ready() -> void:
 				sum_label.text = "? : ? = " + str(required_ratio.x) + ":" + str(required_ratio.y)
 	
 	_create_glow_light()
+
+# Show whole numbers as-is and decimals as mixed fractions, e.g. 3.25 -> "3 1/4"
+func _format_mixed_fraction(value: float) -> String:
+	var whole := int(floor(value))
+	var frac := value - whole
+	if is_zero_approx(frac):
+		return str(whole)
+	for denominator in [2, 3, 4, 5, 6, 8, 10]:
+		var numerator: float = frac * denominator
+		if absf(numerator - roundf(numerator)) < 0.001:
+			var fraction_str := "%d/%d" % [int(roundf(numerator)), denominator]
+			return fraction_str if whole == 0 else "%d %s" % [whole, fraction_str]
+	return str(value)
 
 func _create_glow_light() -> void:
 	# Clean up any existing PointLight2D nodes to prevent duplicates on re-init
