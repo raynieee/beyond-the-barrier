@@ -28,6 +28,7 @@ var players_who_submitted: Array[Node] = []
 @onready var runes: AnimatedSprite2D = $Runes
 
 var glow_light: PointLight2D
+var pulse_tween: Tween
 
 func _ready() -> void:
 	if runes:
@@ -227,9 +228,14 @@ func _unlock_door() -> void:
 func _start_pulse() -> void:
 	if not glow_light:
 		return
-	var tween = create_tween().set_loops()
-	tween.tween_property(glow_light, "energy", 2.5, 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tween.tween_property(glow_light, "energy", 1.0, 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	# Stop the previous pulse first: _ready() can run again (level_handler re-inits the lectern),
+	# which frees the old light, and a looping tween on a freed light spins with zero duration.
+	if pulse_tween and pulse_tween.is_valid():
+		pulse_tween.kill()
+	# Bind the tween to the light so it is cleaned up together with it.
+	pulse_tween = glow_light.create_tween().set_loops()
+	pulse_tween.tween_property(glow_light, "energy", 2.5, 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	pulse_tween.tween_property(glow_light, "energy", 1.0, 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 func _on_runes_animation_finished() -> void:
 	if runes and runes.animation == "opening":
