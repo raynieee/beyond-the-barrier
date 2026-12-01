@@ -9,6 +9,8 @@ func _ready() -> void:
 	
 	music_player = AudioStreamPlayer.new()
 	add_child(music_player)
+	# Restart the track whenever it ends, in case the audio file isn't imported with looping on
+	music_player.finished.connect(music_player.play)
 	
 	# Play the background theme track in a loop
 	play_music(default_track, -18.0)

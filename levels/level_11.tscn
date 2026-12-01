@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://bopcwpgyvgekk"]
+[gd_scene format=4 uid="uid://fcxa1d4x6wkr"]
 
 [ext_resource type="Script" uid="uid://c1nkvp857pyeo" path="res://players/coop_camera.gd" id="1_4t7ew"]
 [ext_resource type="Script" path="res://levels/level_handler.gd" id="1_7cdb2"]
