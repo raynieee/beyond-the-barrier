@@ -72,11 +72,10 @@ To add a custom layout for a day, save it as `levels/level_N.tscn`. Days without
 
 ## Credits
 
-- **Game design & programming:** Raine Christine Perez
+- **Created by:** Raine Christine Perez
 - **Story:** Raine Christine Perez and Fides Anna Notes
-- **Character sprites (Otto & Lily):** Christien Dana Reala
-- **Touch controls:** Raine Christine Perez
-- **Backgrounds & platforms:** [Sunny Land Collection](https://ansimuz.itch.io/) by Luis Zuno (Ansimuz), CC0
+- **Character sprites:** Christien Dana Reala
+- **Environment art:** [Sunny Land Collection](https://ansimuz.itch.io/) by Luis Zuno (Ansimuz), CC0
 - **Music:** 'Charting' by Hvegel on #Uppbeat (https://uppbeat.io/c/hvegel)
 - **Fonts:** Cardo, English Towne, Nickburg
 
