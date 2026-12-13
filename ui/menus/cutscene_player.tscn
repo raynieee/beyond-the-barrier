@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cx6g0qmrrona"]
 
-[ext_resource type="Script" uid="uid://bf7w0qmnrone" path="res://ui/menus/cutscene_player.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://ibyrpyx2deid" path="res://ui/menus/cutscene_player.gd" id="1_script"]
 [ext_resource type="FontFile" uid="uid://bmkg7sxkdwhp6" path="res://assets/fonts/Cardo-Regular.ttf" id="2_cardo"]
 [ext_resource type="FontFile" uid="uid://bhjcvx4y54xpi" path="res://assets/fonts/Nickburg.otf" id="3_nick"]
 

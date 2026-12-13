@@ -13,6 +13,12 @@ const CUTSCENES = {
 		"After accidentally causing a gunpowder explosion in the kitchen...",
 		"They are exiled by their father to the Edge Forest to live with their Great-Uncle."
 	],
+	4: [
+		"Act I: The Vanishing",
+		"One morning, Otto and Lily wake to find their Great-Uncle's workshop empty.",
+		"Overnight, a huge crack has split the barrier across the sky.",
+		"With no one else to tend the lecterns, the siblings set off into the Edge Forest."
+	],
 	6: [
 		"Act II: Deception in the Woods",
 		"Otto and Lily push deeper into the forest, realizing that the cracks in the barrier seem larger than before.",
@@ -33,11 +39,8 @@ const CUTSCENES = {
 	],
 	21: [
 		"Act V: The Dragon's Revelation",
-		"At the edge of the forest, Otto and Lily come face-to-face with a massive Dragon.",
-		"The Dragon speaks: 'The barrier has cursed our kind with a scorching bloodlust toward humanity. But its weakness and your calm aura have quieted our rage.'",
-		"Otto: 'The cracks are still growing. We must find our Great-Uncle soon!'",
-		"Lily: 'Maybe the creatures outside the barrier were just misunderstood all along...'",
-		"Rabbit: 'Wait... I remember the prophecy my master spoke: \"When the blood of the 7th prince meets the scale, the shield shall become the veil.\" It all adds up!'",
+		"The Dragon's words stay with Otto and Lily long after it disappears into the trees.",
+		"Rabbit: 'Wait... I remember the prophecy my master spoke: \"When royal blood meets the scale, the shield shall become the veil.\" It all adds up!'",
 		"Rabbit: 'The remaining lecterns are located in the Town Square, and citizens have reported sightings of my master there. Let us go!'"
 	],
 	26: [

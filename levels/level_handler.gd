@@ -217,6 +217,14 @@ const LEVEL_CONFIGS = {
 		],
 		"found_dialogue": [
 			"Match the final mixed fraction target of 4.5 (representing 4 1/2)."
+		],
+		# End of Act IV: the siblings meet the dragon (the Act V card picks up from here)
+		"solved_dialogue": [
+			"A deep rumble shakes the trees. A massive Dragon steps out from the edge of the forest.",
+			"Dragon: 'Ever since that barrier rose, my kind has burned with a scorching bloodlust toward humanity.'",
+			"Dragon: 'But it has weakened... and your aura is strangely calming. I see no point in hurting you.'",
+			"Otto: 'The cracks in the barrier keep growing. We have to find Great-Uncle soon!'",
+			"Lily: 'Maybe the creatures outside the barrier were just misunderstood all along...'"
 		]
 	},
 	# Level 21-25: Percentages
@@ -396,9 +404,8 @@ func _player_near_lectern() -> bool:
 func _on_puzzle_solved() -> void:
 	if current_state != LevelState.FINISHED:
 		current_state = LevelState.FINISHED
-		show_dialogue_lines([
-			"Good. We are done here."
-		])
+		var config: Dictionary = LEVEL_CONFIGS.get(SaveManager.current_playing_level, {})
+		show_dialogue_lines(config.get("solved_dialogue", ["Good. We are done here."]))
 
 func _on_dialogue_finished() -> void:
 	if current_state == LevelState.FINISHED:

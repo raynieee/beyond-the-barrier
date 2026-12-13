@@ -30,6 +30,8 @@ var players_who_submitted: Array[Node] = []
 var glow_light: PointLight2D
 var pulse_tween: Tween
 
+const BARRIER_FX = preload("res://objects/effects/barrier_reinforce.gd")
+
 func _ready() -> void:
 	if runes:
 		runes.play("opening")
@@ -218,7 +220,10 @@ func _unlock_door() -> void:
 	if runes:
 		runes.play("shaking")
 	print("Success! The right potions were mixed! Moving to next day.")
-	
+
+	# Play the barrier "reinforcing" effect before any closing dialogue or day transition
+	await BARRIER_FX.play(self, SaveManager.current_playing_level)
+
 	puzzle_solved.emit()
 	
 	if not defer_level_transition:

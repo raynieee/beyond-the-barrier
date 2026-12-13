@@ -6,7 +6,7 @@ A two-player co-op puzzle platformer about potions, math, and a crumbling magic 
 
 Prince Otto and Princess Lily are the castle's troublemakers, the "royals who aren't royals at all". After they blow up the royal kitchen with gunpowder, their father exiles them to the Edge Forest to live with their Great-Uncle, an alchemist who keeps the barrier around the kingdom strong.
 
-Then their Great-Uncle disappears. With help from his rabbit familiar, the twins must keep reinforcing the barrier while it cracks wider every day. They also start to wonder what is really waiting on the other side.
+Then their Great-Uncle disappears. With help from his rabbit familiar, the siblings must keep reinforcing the barrier while it cracks wider every day. They also start to wonder what is really waiting on the other side.
 
 ## How to Play
 
