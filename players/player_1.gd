@@ -27,7 +27,13 @@ var jump_buffer_timer = 0.0
 
 var held_item: Node2D = null
 
+const SPEECH_BUBBLE = preload("res://ui/speech_bubble/speech_bubble.tscn")
+var speech_bubble: Node2D
+
 func _ready() -> void:
+	speech_bubble = SPEECH_BUBBLE.instantiate()
+	speech_bubble.position = Vector2(0, -18)
+	add_child(speech_bubble)
 	if not item_icon:
 		item_icon = get_node_or_null("Control/UI/ItemIcon")
 	if item_icon:
@@ -42,7 +48,7 @@ func _on_item_icon_gui_input(event: InputEvent) -> void:
 
 func pickup_item(item: Node2D) -> bool:
 	if held_item != null:
-		print("Inventory full!")
+		say("Can't carry anymore ;;")
 		return false
 	held_item = item
 	
@@ -62,6 +68,11 @@ func pickup_item(item: Node2D) -> bool:
 		
 	print("Picked up item!")
 	return true
+
+# Show a speech bubble above this player
+func say(text: String) -> void:
+	if speech_bubble:
+		speech_bubble.say(text)
 
 func drop_item():
 	if held_item != null:

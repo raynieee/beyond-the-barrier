@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/speech_bubble/speech_bubble.gd" id="1_bubble"]
+[ext_resource type="FontFile" uid="uid://dsdpim0yrf0iu" path="res://assets/fonts/Cardo-Bold.ttf" id="2_cardo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_parchment"]
+content_margin_left = 5.0
+content_margin_top = 1.0
+content_margin_right = 5.0
+content_margin_bottom = 1.0
+bg_color = Color(0.925, 0.839, 0.627, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.361, 0.227, 0.11, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0, 0, 0.25)
+shadow_size = 1
+shadow_offset = Vector2(1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_bubble"]
+font = ExtResource("2_cardo")
+font_size = 10
+font_color = Color(0.235, 0.133, 0.063, 1)
+
+[node name="SpeechBubble" type="Node2D"]
+z_index = 20
+script = ExtResource("1_bubble")
+
+[node name="Panel" type="PanelContainer" parent="."]
+offset_right = 40.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_parchment")
+
+[node name="Label" type="Label" parent="Panel"]
+layout_mode = 2
+text = "..."
+label_settings = SubResource("LabelSettings_bubble")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tail" type="Polygon2D" parent="."]
+color = Color(0.925, 0.839, 0.627, 1)
+polygon = PackedVector2Array(-3.5, -6, 3.5, -6, 0, 0)
+
+[node name="TailOutline" type="Line2D" parent="."]
+points = PackedVector2Array(-3.5, -5.2, 0, 0, 3.5, -5.2)
+width = 1.0
+default_color = Color(0.361, 0.227, 0.11, 1)

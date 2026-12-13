@@ -131,7 +131,8 @@ func _on_interact(interactor: Node = null) -> void:
 		return
 	
 	if interactor in players_who_submitted:
-		print("This player has already submitted a potion!")
+		if interactor.has_method("say"):
+			interactor.say("I can only submit 1 potion!")
 		return
 		
 	if interactor and interactor.has_method("remove_held_item"):

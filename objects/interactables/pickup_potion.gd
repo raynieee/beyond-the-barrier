@@ -8,6 +8,8 @@ func _ready() -> void:
 	interactable.interact = _on_interact
 
 func _on_interact(interactor: Node = null):
+	if not interactable.is_interactable:
+		return
 	if interactor and interactor.has_method("pickup_item"):
 		if interactor.pickup_item(self):
 			get_parent().remove_child(self)
